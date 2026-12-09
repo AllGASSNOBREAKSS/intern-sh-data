@@ -1,0 +1,85 @@
+name: refresh
+# Every 15 minutes: re-read the community lists and a rotating slice of employer job boards, close what
+# disappeared, then publish a snapshot of open listings to data/. Hourly extras: JobSpy, link checks, models.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Run the hourly extras now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      WORKER_DATABASE_URL: ${{ secrets.WORKER_DATABASE_URL }}
+      UV_CACHE_DIR: /tmp/uv-cache
+      HF_HOME: /tmp/hf
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the worker (private repo, read-only deploy key)
+        uses: actions/checkout@v4
+        with:
+          repository: AllGASSNOBREAKSS/tern
+          ref: feat/redesign
+          ssh-key: ${{ secrets.TERN_DEPLOY_KEY }}
+          path: tern
+          sparse-checkout: |
+            apps/worker
+            packages/shared
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/uv-cache
+            /tmp/hf
+          key: worker-${{ hashFiles('tern/apps/worker/uv.lock') }}
+      - name: Install
+        working-directory: tern/apps/worker
+        run: uv sync --frozen --group jobspy
+      - name: Decide what runs
+        id: plan
+        run: |
+          if [ "$(date -u +%M)" -lt 15 ] || [ "${{ inputs.full }}" = "true" ]; then echo "hourly=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Community lists
+        working-directory: tern/apps/worker
+        run: uv run --no-sync tern-worker run --sources simplify-list,vansh-list,zapply-list,speedyapply-list
+      - name: Employer job boards (rotating slice)
+        working-directory: tern/apps/worker
+        run: timeout 300 uv run --no-sync tern-worker run --sources greenhouse,lever,ashby,workday --board-limit 40
+      - name: Job sites via JobSpy
+        if: steps.plan.outputs.hourly
+        continue-on-error: true
+        working-directory: tern/apps/worker
+        run: timeout 240 uv run --no-sync tern-worker run --sources jobspy
+      - name: Classify and embed new listings
+        if: steps.plan.outputs.hourly
+        working-directory: tern/apps/worker
+        run: uv run --no-sync tern-worker enrich
+      - name: Check apply links
+        if: steps.plan.outputs.hourly
+        continue-on-error: true
+        working-directory: tern/apps/worker
+        run: timeout 180 uv run --no-sync tern-worker verify --limit 300
+      - name: Snapshot open listings
+        run: tern/apps/worker/.venv/bin/python scripts/snapshot.py data
+      - name: Commit snapshot
+        run: |
+          git config user.name "intern-sh-data bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -q -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q
