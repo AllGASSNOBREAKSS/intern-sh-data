@@ -13,6 +13,10 @@ on:
         description: "Link-check time budget in seconds (maximum 840)"
         type: number
         default: 840
+      enrichment_limit:
+        description: "Rows per enrichment phase (scheduled runs use 128)"
+        type: number
+        default: 128
 permissions:
   contents: read
 concurrency:
@@ -74,7 +78,9 @@ jobs:
         timeout-minutes: 4
         continue-on-error: true
         working-directory: apps/worker
-        run: timeout --kill-after=15s 180 uv run --no-sync tern-worker enrich
+        env:
+          ENRICH_LIMIT: ${{ inputs.enrichment_limit || 128 }}
+        run: timeout --kill-after=15s 180 uv run --no-sync tern-worker enrich --limit "$ENRICH_LIMIT" --max-seconds 150
       - name: Verify a rotating batch of application links
         timeout-minutes: 16
         if: ${{ !cancelled() }}
