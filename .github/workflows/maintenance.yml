@@ -35,8 +35,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: AllGASSNOBREAKSS/tern
-          ref: feat/redesign
+          ref: main
           ssh-key: ${{ secrets.TERN_DEPLOY_KEY }}
+          persist-credentials: false
           sparse-checkout: |
             apps/worker
             packages/shared
