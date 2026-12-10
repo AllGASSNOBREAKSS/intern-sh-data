@@ -9,7 +9,7 @@ import psycopg
 from psycopg.rows import dict_row
 
 SQL = """
-select i.id::text, i.title, coalesce(c.name, i.company_name) as company, i.locations, i.apply_url,
+select i.id::text, i.title, i.company_name as company, i.locations, i.apply_url,
        i.season, i.year, i.fields, to_char(coalesce(i.posted_at, i.first_seen_at), 'YYYY-MM-DD') as posted
 from internships i left join companies c on c.id = i.company_id
 where i.status = 'open'

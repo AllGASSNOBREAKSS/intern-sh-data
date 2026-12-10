@@ -1,0 +1,69 @@
+name: maintenance
+# Heavy work has its own budget. It cannot delay publication of the 15-minute core snapshot.
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: maintenance
+  cancel-in-progress: false
+jobs:
+  maintain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      WORKER_DATABASE_URL: ${{ secrets.WORKER_DATABASE_URL }}
+      TERN_SITE_URL: https://tern-three.vercel.app
+      HF_HOME: /tmp/hf
+      UV_CACHE_DIR: /tmp/uv-cache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: AllGASSNOBREAKSS/tern
+          ref: feat/redesign
+          ssh-key: ${{ secrets.TERN_DEPLOY_KEY }}
+          sparse-checkout: |
+            apps/worker
+            packages/shared
+            data
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            /tmp/hf
+            /tmp/uv-cache
+          key: worker-${{ hashFiles('apps/worker/uv.lock') }}
+      - run: uv sync --frozen --group jobspy
+        working-directory: apps/worker
+      - name: Discover curated employer and specialist sources
+        timeout-minutes: 6
+        working-directory: apps/worker
+        run: timeout --kill-after=15s 330 uv run --no-sync tern-worker discover-registry --limit 40
+      - name: Expand the company ATS registry
+        timeout-minutes: 5
+        continue-on-error: true
+        working-directory: apps/worker
+        run: timeout --kill-after=15s 270 uv run --no-sync tern-worker detect --limit 40 --concurrency 5
+      - name: Broader ATS and structured-data refresh
+        timeout-minutes: 8
+        working-directory: apps/worker
+        run: timeout --kill-after=15s 450 uv run --no-sync tern-worker run --sources lever-eu,recruitee,workable,personio,breezy,structured,smartrecruiters --board-limit 8
+      - name: Rotating global searches
+        timeout-minutes: 5
+        continue-on-error: true
+        working-directory: apps/worker
+        run: timeout --kill-after=15s 240 uv run --no-sync tern-worker run --sources jobspy
+      - name: Classify and embed
+        timeout-minutes: 4
+        continue-on-error: true
+        working-directory: apps/worker
+        run: timeout --kill-after=15s 180 uv run --no-sync tern-worker enrich
+      - name: Verify a rotating batch of application links
+        timeout-minutes: 16
+        if: ${{ !cancelled() }}
+        working-directory: apps/worker
+        run: timeout --kill-after=15s 900 uv run --no-sync tern-worker verify --limit 5000 --concurrency 24
