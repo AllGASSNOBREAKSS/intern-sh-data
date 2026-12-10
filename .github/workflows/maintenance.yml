@@ -4,6 +4,15 @@ on:
   schedule:
     - cron: "11 * * * *"
   workflow_dispatch:
+    inputs:
+      verification_limit:
+        description: "Maximum links to consider (scheduled runs use 5000)"
+        type: number
+        default: 5000
+      verification_budget:
+        description: "Link-check time budget in seconds (maximum 840)"
+        type: number
+        default: 840
 permissions:
   contents: read
 concurrency:
@@ -43,6 +52,10 @@ jobs:
         timeout-minutes: 6
         working-directory: apps/worker
         run: timeout --kill-after=15s 330 uv run --no-sync tern-worker discover-registry --limit 40
+      - name: Discover ATS boards in new catalog application links
+        timeout-minutes: 3
+        working-directory: apps/worker
+        run: timeout --kill-after=15s 120 uv run --no-sync tern-worker seed-catalog
       - name: Expand the company ATS registry
         timeout-minutes: 5
         continue-on-error: true
@@ -66,4 +79,7 @@ jobs:
         timeout-minutes: 16
         if: ${{ !cancelled() }}
         working-directory: apps/worker
-        run: timeout --kill-after=15s 900 uv run --no-sync tern-worker verify --limit 5000 --concurrency 24
+        env:
+          VERIFY_LIMIT: ${{ inputs.verification_limit || 5000 }}
+          VERIFY_BUDGET: ${{ inputs.verification_budget || 840 }}
+        run: timeout --kill-after=15s 900 uv run --no-sync tern-worker verify --limit "$VERIFY_LIMIT" --concurrency 24 --max-seconds "$VERIFY_BUDGET"
