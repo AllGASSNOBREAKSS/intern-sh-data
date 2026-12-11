@@ -1,14 +1,14 @@
 {
   "healthy": true,
-  "checkedAt": "2026-12-11T09:50:38.072084+00:00",
-  "openListings": 12593,
-  "lastSuccessfulIngest": "2026-12-11 09:50:37.203974+00:00",
+  "checkedAt": "2026-12-11T15:43:52.866048+00:00",
+  "openListings": 12661,
+  "lastSuccessfulIngest": "2026-12-11 15:43:52.426591+00:00",
   "sources": [
     {
       "source_id": "ashby",
       "status": "ok",
-      "finished_at": "2026-12-11 06:38:29.660028+00:00",
-      "fetched": 70,
+      "finished_at": "2026-12-11 15:42:57.378926+00:00",
+      "fetched": 260,
       "created": 0,
       "updated": 3,
       "closed": 0,
@@ -27,10 +27,10 @@
     {
       "source_id": "greenhouse",
       "status": "partial",
-      "finished_at": "2026-12-11 06:37:46.293221+00:00",
-      "fetched": 106,
+      "finished_at": "2026-12-11 15:43:38.998208+00:00",
+      "fetched": 395,
       "created": 0,
-      "updated": 13,
+      "updated": 18,
       "closed": 0,
       "errors": 1
     },
@@ -47,10 +47,10 @@
     {
       "source_id": "lever",
       "status": "partial",
-      "finished_at": "2026-12-11 06:38:23.933320+00:00",
-      "fetched": 391,
-      "created": 9,
-      "updated": 55,
+      "finished_at": "2026-12-11 15:43:48.069952+00:00",
+      "fetched": 262,
+      "created": 0,
+      "updated": 7,
       "closed": 0,
       "errors": 1
     },
@@ -87,21 +87,21 @@
     {
       "source_id": "simplify-list",
       "status": "ok",
-      "finished_at": "2026-12-11 09:44:22.114281+00:00",
-      "fetched": 5058,
-      "created": 7,
-      "updated": 79,
-      "closed": 36,
+      "finished_at": "2026-12-11 15:38:31.688292+00:00",
+      "fetched": 5063,
+      "created": 21,
+      "updated": 43,
+      "closed": 17,
       "errors": 0
     },
     {
       "source_id": "speedyapply-list",
       "status": "ok",
-      "finished_at": "2026-12-10 18:59:45.095651+00:00",
-      "fetched": 1593,
-      "created": 322,
-      "updated": 750,
-      "closed": 3,
+      "finished_at": "2026-12-11 15:42:19.656200+00:00",
+      "fetched": 1604,
+      "created": 22,
+      "updated": 1050,
+      "closed": 45,
       "errors": 0
     },
     {
@@ -117,11 +117,11 @@
     {
       "source_id": "vansh-list",
       "status": "ok",
-      "finished_at": "2026-12-11 09:45:04.168348+00:00",
-      "fetched": 2681,
-      "created": 10,
+      "finished_at": "2026-12-11 15:38:51.650374+00:00",
+      "fetched": 2689,
+      "created": 13,
       "updated": 0,
-      "closed": 3,
+      "closed": 6,
       "errors": 0
     },
     {
@@ -137,21 +137,21 @@
     {
       "source_id": "workday",
       "status": "partial",
-      "finished_at": "2026-12-11 09:50:37.203974+00:00",
-      "fetched": 21,
-      "created": 8,
-      "updated": 12,
+      "finished_at": "2026-12-11 15:43:52.426591+00:00",
+      "fetched": 141,
+      "created": 37,
+      "updated": 71,
       "closed": 0,
-      "errors": 28
+      "errors": 8
     },
     {
       "source_id": "zapply-list",
       "status": "ok",
-      "finished_at": "2026-12-11 09:47:08.795086+00:00",
+      "finished_at": "2026-12-11 15:39:47.636062+00:00",
       "fetched": 600,
-      "created": 7,
-      "updated": 426,
-      "closed": 43,
+      "created": 18,
+      "updated": 410,
+      "closed": 24,
       "errors": 0
     }
   ]
