@@ -1,0 +1,37 @@
+name: pulse
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-ats-pulse
+  cancel-in-progress: false
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: AllGASSNOBREAKSS/tern
+          ref: main
+          ssh-key: ${{ secrets.TERN_DEPLOY_KEY }}
+          persist-credentials: false
+          sparse-checkout: |
+            apps/worker
+            packages/shared
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: apps/worker/uv.lock
+      - name: Install worker
+        working-directory: apps/worker
+        run: uv sync --frozen
+      - name: Check rotating public ATS boards
+        working-directory: apps/worker
+        env:
+          WORKER_DATABASE_URL: ${{ secrets.WORKER_DATABASE_URL }}
+        run: uv run --no-sync tern-worker pulse --max-seconds 240 --interval 30 --board-limit 6

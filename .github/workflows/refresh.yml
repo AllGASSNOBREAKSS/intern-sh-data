@@ -42,10 +42,10 @@ jobs:
         continue-on-error: true
         working-directory: tern/apps/worker
         run: timeout --signal=TERM --kill-after=15s 540 uv run --no-sync tern-worker run --sources simplify-list,vansh-list,zapply-list,speedyapply-list
-      - name: Employer job boards (rotating slice)
+      - name: Workday boards (other hot ATS handled by pulse)
         continue-on-error: true
         working-directory: tern/apps/worker
-        run: timeout --signal=TERM --kill-after=15s 300 uv run --no-sync tern-worker run --sources greenhouse,lever,ashby,workday --board-limit 40
+        run: timeout --signal=TERM --kill-after=15s 300 uv run --no-sync tern-worker run --sources workday --board-limit 40
       - name: Catalog health
         if: ${{ !cancelled() }}
         run: tern/apps/worker/.venv/bin/python scripts/health.py
