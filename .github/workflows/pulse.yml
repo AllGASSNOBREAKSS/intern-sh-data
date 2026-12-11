@@ -1,7 +1,7 @@
 name: pulse
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "3-58/5 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,3 +35,29 @@ jobs:
         env:
           WORKER_DATABASE_URL: ${{ secrets.WORKER_DATABASE_URL }}
         run: uv run --no-sync tern-worker pulse --max-seconds 240 --interval 30 --board-limit 6
+      - name: Require fresh live catalog
+        timeout-minutes: 2
+        env:
+          TERN_SITE_URL: https://tern-three.vercel.app
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          from urllib.request import Request, urlopen
+
+          url = os.environ["TERN_SITE_URL"] + "/api/health"
+          for attempt in range(3):
+              try:
+                  request = Request(url, headers={"User-Agent": "intern-sh-catalog-health/1.0"})
+                  with urlopen(request, timeout=20) as response:
+                      data = json.loads(response.read(4096))
+                  if isinstance(data, dict) and data.get("status") == "ok" and int(data.get("openListings", 0)) > 0:
+                      print("Live catalog is fresh and non-empty")
+                      break
+                  raise ValueError("Catalog is stale or empty")
+              except (OSError, ValueError):
+                  if attempt == 2:
+                      raise SystemExit("Live catalog freshness check failed; inspect the private crawler diagnostics") from None
+                  time.sleep(10)
+          PY
