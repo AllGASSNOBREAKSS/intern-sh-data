@@ -1,5 +1,5 @@
 name: refresh
-# Core publication is independent of hourly enrichment and never waits for optional ML/JobSpy work.
+# Core publication includes a bounded ATS fallback and does not wait for optional ML/JobSpy work.
 on:
   schedule:
     - cron: "7,22,37,52 * * * *"
@@ -42,7 +42,11 @@ jobs:
         continue-on-error: true
         working-directory: tern/apps/worker
         run: timeout --signal=TERM --kill-after=15s 540 uv run --no-sync tern-worker run --sources simplify-list,vansh-list,zapply-list,speedyapply-list
-      - name: Workday boards (other hot ATS handled by pulse)
+      - name: Bounded public ATS fallback
+        continue-on-error: true
+        working-directory: tern/apps/worker
+        run: timeout --signal=TERM --kill-after=15s 90 uv run --no-sync tern-worker run --sources greenhouse,lever,ashby --board-limit 3
+      - name: Workday boards
         continue-on-error: true
         working-directory: tern/apps/worker
         run: timeout --signal=TERM --kill-after=15s 300 uv run --no-sync tern-worker run --sources workday --board-limit 40
