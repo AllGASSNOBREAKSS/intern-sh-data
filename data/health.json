@@ -1,18 +1,18 @@
 {
   "healthy": true,
-  "checkedAt": "2026-12-11T16:07:58.508928+00:00",
-  "openListings": 12629,
-  "lastSuccessfulIngest": "2026-12-11 16:07:57.802825+00:00",
+  "checkedAt": "2026-12-12T03:05:52.025642+00:00",
+  "openListings": 12789,
+  "lastSuccessfulIngest": "2026-12-12 03:05:51.144750+00:00",
   "sources": [
     {
       "source_id": "ashby",
-      "status": "partial",
-      "finished_at": "2026-12-11 16:06:43.362563+00:00",
-      "fetched": 40,
+      "status": "ok",
+      "finished_at": "2026-12-12 03:04:36.690715+00:00",
+      "fetched": 22,
       "created": 0,
       "updated": 1,
       "closed": 0,
-      "errors": 1
+      "errors": 0
     },
     {
       "source_id": "breezy",
@@ -27,10 +27,10 @@
     {
       "source_id": "greenhouse",
       "status": "ok",
-      "finished_at": "2026-12-11 16:06:37.475986+00:00",
-      "fetched": 47,
+      "finished_at": "2026-12-12 03:04:23.532154+00:00",
+      "fetched": 184,
       "created": 0,
-      "updated": 7,
+      "updated": 12,
       "closed": 0,
       "errors": 0
     },
@@ -47,8 +47,8 @@
     {
       "source_id": "lever",
       "status": "ok",
-      "finished_at": "2026-12-11 16:06:41.077525+00:00",
-      "fetched": 60,
+      "finished_at": "2026-12-12 03:04:33.887751+00:00",
+      "fetched": 73,
       "created": 0,
       "updated": 0,
       "closed": 0,
@@ -87,11 +87,11 @@
     {
       "source_id": "simplify-list",
       "status": "ok",
-      "finished_at": "2026-12-11 16:01:01.159065+00:00",
-      "fetched": 5063,
-      "created": 3,
-      "updated": 76,
-      "closed": 23,
+      "finished_at": "2026-12-12 02:59:44.225994+00:00",
+      "fetched": 5054,
+      "created": 68,
+      "updated": 45,
+      "closed": 0,
       "errors": 0
     },
     {
@@ -117,11 +117,11 @@
     {
       "source_id": "vansh-list",
       "status": "ok",
-      "finished_at": "2026-12-11 16:01:40.233579+00:00",
-      "fetched": 2690,
-      "created": 1,
+      "finished_at": "2026-12-12 03:00:41.315891+00:00",
+      "fetched": 2695,
+      "created": 24,
       "updated": 0,
-      "closed": 5,
+      "closed": 4,
       "errors": 0
     },
     {
@@ -137,21 +137,21 @@
     {
       "source_id": "workday",
       "status": "partial",
-      "finished_at": "2026-12-11 16:07:57.802825+00:00",
-      "fetched": 79,
-      "created": 20,
-      "updated": 44,
+      "finished_at": "2026-12-12 03:05:51.144750+00:00",
+      "fetched": 66,
+      "created": 7,
+      "updated": 56,
       "closed": 0,
-      "errors": 7
+      "errors": 3
     },
     {
       "source_id": "zapply-list",
       "status": "ok",
-      "finished_at": "2026-12-11 16:03:40.528885+00:00",
+      "finished_at": "2026-12-12 03:03:20.766178+00:00",
       "fetched": 600,
-      "created": 5,
-      "updated": 423,
-      "closed": 36,
+      "created": 79,
+      "updated": 357,
+      "closed": 13,
       "errors": 0
     }
   ]
