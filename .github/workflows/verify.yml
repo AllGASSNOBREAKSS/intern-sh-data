@@ -67,4 +67,7 @@ jobs:
           check 'Private schedule bundle' node scripts/prepare-catalog-function.mjs
           check 'Private schedule tests' uv run --project apps/worker --frozen --with vercel-schedules==0.1.4 pytest -q apps/web/test/catalog_schedule_test.py
           check 'Private schedule lint' uv run --project apps/worker --frozen ruff check apps/web/api apps/web/test/catalog_schedule_test.py
+          check 'Private schedule dependency audit' uvx --from pip-audit==2.10.0 pip-audit -r apps/web/requirements.txt --progress-spinner off
+          check 'Frozen worker dependency export' bash -c 'uv export --project apps/worker --frozen --no-hashes --no-dev --no-emit-project > "$RUNNER_TEMP/tern-worker-req.txt"'
+          check 'Worker dependency audit' uvx --from pip-audit==2.10.0 pip-audit -r "$RUNNER_TEMP/tern-worker-req.txt" --no-deps --disable-pip --progress-spinner off
           check 'Skills tests' pnpm test:skills
