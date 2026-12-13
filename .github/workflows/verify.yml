@@ -64,4 +64,7 @@ jobs:
           check 'Worker tests' uv run --project apps/worker --frozen pytest -q apps/worker/tests
           check 'Worker lint' uv run --project apps/worker --frozen ruff check apps/worker
           check 'Worker formatting' uv run --project apps/worker --frozen ruff format --check apps/worker
+          check 'Private schedule bundle' node scripts/prepare-catalog-function.mjs
+          check 'Private schedule tests' uv run --project apps/worker --frozen --with vercel-schedules==0.1.4 pytest -q apps/web/test/catalog_schedule_test.py
+          check 'Private schedule lint' uv run --project apps/worker --frozen ruff check apps/web/api apps/web/test/catalog_schedule_test.py
           check 'Skills tests' pnpm test:skills
