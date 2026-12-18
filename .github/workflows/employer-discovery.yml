@@ -1,0 +1,43 @@
+name: Employer discovery
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: employer-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: AllGASSNOBREAKSS/tern
+          ref: main
+          ssh-key: ${{ secrets.TERN_DEPLOY_KEY }}
+          persist-credentials: false
+          sparse-checkout: |
+            apps/worker
+            packages/shared
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: apps/worker/uv.lock
+      - name: Install worker
+        working-directory: apps/worker
+        run: uv sync --frozen
+      - name: Check employer directory
+        working-directory: apps/worker
+        env:
+          WORKER_DATABASE_URL: ${{ secrets.WORKER_DATABASE_URL }}
+        run: timeout --kill-after=10s 300 uv run --no-sync tern-worker discover-directory --batch "$((GITHUB_RUN_NUMBER - 1))" --size 80
+      - name: Refresh employer boards and direct career sites
+        if: ${{ !cancelled() }}
+        working-directory: apps/worker
+        env:
+          WORKER_DATABASE_URL: ${{ secrets.WORKER_DATABASE_URL }}
+        run: timeout --kill-after=10s 510 uv run --no-sync tern-worker run --sources greenhouse,lever,ashby,amazon-jobs,oraclecloud --board-limit 12
