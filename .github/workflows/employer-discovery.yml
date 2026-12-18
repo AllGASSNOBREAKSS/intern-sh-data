@@ -11,7 +11,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 17
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -41,3 +41,8 @@ jobs:
         env:
           WORKER_DATABASE_URL: ${{ secrets.WORKER_DATABASE_URL }}
         run: timeout --kill-after=10s 510 uv run --no-sync tern-worker run --sources greenhouse,lever,ashby,amazon-jobs,oraclecloud --board-limit 12
+      - name: Fill empty descriptions from matching employer pages
+        working-directory: apps/worker
+        env:
+          WORKER_DATABASE_URL: ${{ secrets.WORKER_DATABASE_URL }}
+        run: timeout --kill-after=10s 120 uv run --no-sync tern-worker fill-descriptions
