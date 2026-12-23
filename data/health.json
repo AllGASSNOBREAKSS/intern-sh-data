@@ -1,13 +1,13 @@
 {
   "healthy": true,
-  "checkedAt": "2026-12-23T07:34:24.465709+00:00",
-  "openListings": 24091,
-  "lastSuccessfulIngest": "2026-12-23 07:34:23.503878+00:00",
+  "checkedAt": "2026-12-23T15:17:48.580485+00:00",
+  "openListings": 24071,
+  "lastSuccessfulIngest": "2026-12-23 15:17:47.862040+00:00",
   "sources": [
     {
       "source_id": "amazon-jobs",
       "status": "ok",
-      "finished_at": "2026-12-23 06:34:33.175537+00:00",
+      "finished_at": "2026-12-23 14:22:02.090078+00:00",
       "fetched": 119,
       "created": 0,
       "updated": 0,
@@ -17,8 +17,8 @@
     {
       "source_id": "ashby",
       "status": "ok",
-      "finished_at": "2026-12-23 07:32:06.498299+00:00",
-      "fetched": 12,
+      "finished_at": "2026-12-23 15:16:01.876448+00:00",
+      "fetched": 15,
       "created": 0,
       "updated": 0,
       "closed": 0,
@@ -27,8 +27,8 @@
     {
       "source_id": "breezy",
       "status": "ok",
-      "finished_at": "2026-12-23 07:18:18.663830+00:00",
-      "fetched": 148,
+      "finished_at": "2026-12-23 14:18:19.135319+00:00",
+      "fetched": 149,
       "created": 0,
       "updated": 0,
       "closed": 0,
@@ -36,13 +36,13 @@
     },
     {
       "source_id": "greenhouse",
-      "status": "partial",
-      "finished_at": "2026-12-23 07:31:59.306130+00:00",
-      "fetched": 35,
+      "status": "ok",
+      "finished_at": "2026-12-23 15:15:55.986817+00:00",
+      "fetched": 669,
       "created": 0,
       "updated": 0,
       "closed": 0,
-      "errors": 1
+      "errors": 0
     },
     {
       "source_id": "jobspy",
@@ -57,8 +57,8 @@
     {
       "source_id": "lever",
       "status": "ok",
-      "finished_at": "2026-12-23 07:32:03.471725+00:00",
-      "fetched": 101,
+      "finished_at": "2026-12-23 15:15:59.948059+00:00",
+      "fetched": 44,
       "created": 0,
       "updated": 0,
       "closed": 0,
@@ -67,8 +67,8 @@
     {
       "source_id": "lever-eu",
       "status": "ok",
-      "finished_at": "2026-12-23 07:12:57.637394+00:00",
-      "fetched": 303,
+      "finished_at": "2026-12-23 12:18:21.925314+00:00",
+      "fetched": 302,
       "created": 0,
       "updated": 0,
       "closed": 0,
@@ -77,17 +77,17 @@
     {
       "source_id": "oraclecloud",
       "status": "ok",
-      "finished_at": "2026-12-23 06:35:09.441915+00:00",
-      "fetched": 354,
-      "created": 6,
-      "updated": 0,
+      "finished_at": "2026-12-23 14:22:21.006821+00:00",
+      "fetched": 229,
+      "created": 18,
+      "updated": 2,
       "closed": 0,
       "errors": 0
     },
     {
       "source_id": "personio",
       "status": "ok",
-      "finished_at": "2026-12-23 07:19:05.467307+00:00",
+      "finished_at": "2026-12-23 14:19:00.918043+00:00",
       "fetched": 32,
       "created": 0,
       "updated": 0,
@@ -97,8 +97,8 @@
     {
       "source_id": "recruitee",
       "status": "ok",
-      "finished_at": "2026-12-23 07:13:00.336690+00:00",
-      "fetched": 226,
+      "finished_at": "2026-12-23 13:18:22.188469+00:00",
+      "fetched": 502,
       "created": 0,
       "updated": 0,
       "closed": 0,
@@ -107,32 +107,32 @@
     {
       "source_id": "simplify-list",
       "status": "ok",
-      "finished_at": "2026-12-23 07:27:48.117848+00:00",
-      "fetched": 5154,
-      "created": 4,
-      "updated": 94,
-      "closed": 21,
+      "finished_at": "2026-12-23 15:10:40.906031+00:00",
+      "fetched": 5144,
+      "created": 9,
+      "updated": 33,
+      "closed": 35,
       "errors": 0
     },
     {
       "source_id": "speedyapply-list",
       "status": "ok",
-      "finished_at": "2026-12-23 01:18:58.495038+00:00",
+      "finished_at": "2026-12-23 15:15:48.535278+00:00",
       "fetched": 1457,
       "created": 0,
       "updated": 950,
-      "closed": 5,
+      "closed": 50,
       "errors": 0
     },
     {
       "source_id": "structured",
       "status": "failed",
-      "finished_at": "2026-12-23 07:20:06.003790+00:00",
+      "finished_at": "2026-12-23 14:20:14.378116+00:00",
       "fetched": 0,
       "created": 0,
       "updated": 0,
       "closed": 0,
-      "errors": 2
+      "errors": 1
     },
     {
       "source_id": "successfactors",
@@ -147,29 +147,29 @@
     {
       "source_id": "vansh-list",
       "status": "ok",
-      "finished_at": "2026-12-23 07:28:48.459607+00:00",
-      "fetched": 2975,
-      "created": 5,
+      "finished_at": "2026-12-23 15:11:08.819706+00:00",
+      "fetched": 2974,
+      "created": 4,
       "updated": 0,
-      "closed": 6,
+      "closed": 4,
       "errors": 0
     },
     {
       "source_id": "workable",
-      "status": "ok",
-      "finished_at": "2026-12-23 07:13:04.802345+00:00",
-      "fetched": 235,
+      "status": "partial",
+      "finished_at": "2026-12-23 11:18:25.624471+00:00",
+      "fetched": 910,
       "created": 0,
       "updated": 0,
       "closed": 0,
-      "errors": 0
+      "errors": 2
     },
     {
       "source_id": "workday",
       "status": "ok",
-      "finished_at": "2026-12-23 07:34:23.503878+00:00",
-      "fetched": 242,
-      "created": 4,
+      "finished_at": "2026-12-23 15:17:47.862040+00:00",
+      "fetched": 170,
+      "created": 0,
       "updated": 5,
       "closed": 0,
       "errors": 0
@@ -177,11 +177,11 @@
     {
       "source_id": "zapply-list",
       "status": "ok",
-      "finished_at": "2026-12-23 07:31:40.294285+00:00",
+      "finished_at": "2026-12-23 15:12:25.770805+00:00",
       "fetched": 600,
-      "created": 14,
-      "updated": 187,
-      "closed": 65,
+      "created": 10,
+      "updated": 194,
+      "closed": 86,
       "errors": 0
     }
   ]
